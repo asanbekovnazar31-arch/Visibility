@@ -1,0 +1,20 @@
+name: Render video
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: unzip remotion-vertical-3d.zip
+      - run: npm install
+        working-directory: remotion-vertical-3d
+      - run: npm run build
+        working-directory: remotion-vertical-3d
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: remotion-vertical-3d/out/video.mp4
